@@ -1,0 +1,35 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+voice-env/
+.env/
+.venv/
+
+# Environment files
+.env
+
+# Local assistant memory can contain personal notes and conversation history
+jarvis_memory.json
+
+# ONNX model files (large downloaded models)
+*.onnx
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
