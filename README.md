@@ -1,6 +1,6 @@
 # Voice Assistant
 
-A Windows desktop voice assistant with a wake word, speech recognition and synthesis, and a locally hosted Ollama language model. It can also handle spoken timers and alarms, basic Windows app and media controls, web lookups, and (when explicitly asked) screen and clipboard queries.
+A Windows desktop voice assistant with a wake word, speech recognition and synthesis, and locally hosted Ollama models. The modular agent is in `jarvis/`; the original `assistant.py` and `jarvis_tools.py` remain available as legacy backups.
 
 ## Requirements
 
@@ -9,41 +9,40 @@ A Windows desktop voice assistant with a wake word, speech recognition and synth
 - [Ollama for Windows](https://ollama.com/download)
 - A working microphone and speakers
 
-The assistant uses the Ollama models `llama3.2:3b` and `gemma4:e2b`. Download them after installing Ollama:
+The modular assistant uses `qwen2.5:3b` and `gemma4:e2b` locally. Download them after installing Ollama:
 
 ```powershell
-ollama pull llama3.2:3b
+ollama pull qwen2.5:3b
 ollama pull gemma4:e2b
 ```
 
 Keep Ollama running while using the assistant.
 
-## Setup
+## Modular assistant setup
 
-Open PowerShell in this repository folder, then create and activate a virtual environment and install the Python packages:
+The project uses the existing Windows virtual environment and the modular package's dependency list:
 
 ```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install ollama numpy sounddevice faster-whisper piper-tts openwakeword PyQt6 mss Pillow pyperclip requests ddgs
+.\venv\Scripts\python.exe -m pip install -r jarvis\requirements.txt
+Copy-Item jarvis\.env.example jarvis\.env
 ```
 
-Download a Piper voice model and place its `.onnx` file in the repository folder. The assistant looks for `en_GB-alan-medium.onnx` first and falls back to `en_US-lessac-medium.onnx`. The corresponding `.onnx.json` voice metadata files are included in this repository.
+Add a Groq API key to `jarvis\.env` for heavy reasoning and cloud STT. Heavy local fallback also uses `qwen2.5:3b`; `nomic-embed-text` is optional and keyword memory retrieval works without it. Keep the existing Piper `.onnx` voice model and metadata in the repository root.
 
-For example, the English (Great Britain), Alan, medium voice files are available from the [Piper voices collection](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alan/medium). Download the `.onnx` model file; keep its matching `.onnx.json` beside it. Model binaries are intentionally excluded from Git.
+`jarvis\config.yaml` is the single source of truth for model selection, audio thresholds, voice paths, and workspace location.
 
 ## Run
 
-From the repository folder, with the virtual environment active and Ollama running:
+Run from the repository root using the configured environment:
 
 ```powershell
-python assistant.py
+.\venv\Scripts\python.exe -m jarvis.main
+.\venv\Scripts\python.exe -m jarvis.main --text
+.\venv\Scripts\python.exe -m jarvis.main --text "What time is it?"
+.\venv\Scripts\python.exe -m jarvis.main --hud
 ```
 
-You can also double-click `Launch_Jarvis.bat` after setup; it uses the project's `.venv`, `venv`, or `voice-env` environment if present.
-
-The assistant starts listening for “Hey Jarvis.” Some commands control Windows apps and media; web lookups require an internet connection. GPU acceleration for speech recognition is optional; CPU mode is used when the required NVIDIA libraries are unavailable.
+Voice mode listens for “Hey Jarvis.” Text mode asks for confirmation of consequential tools using `[y/N]`. The HUD is optional. Double-click `Launch_Jarvis.bat` to start modular voice mode with `.\venv\Scripts\python.exe -m jarvis.main`.
 
 ## Privacy and local data
 

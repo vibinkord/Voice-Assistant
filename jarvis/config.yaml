@@ -1,0 +1,32 @@
+models:
+  fast: qwen2.5:3b
+  coding: qwen2.5:3b
+  vision: gemma4:e2b
+  embeddings: nomic-embed-text
+  groq: openai/gpt-oss-120b
+  groq_stt: whisper-large-v3-turbo
+  local_stt: small.en
+audio:
+  sample_rate: 16000
+  wake_word: hey_jarvis
+  wake_threshold: 0.35
+  barge_in_threshold: 0.55
+  silence_duration: 0.85
+  followup_timeout: 5.5
+  mic_device: null
+  prefer_gpu_stt: false
+  cpu_threads: 10
+  use_groq_stt: true
+tts:
+  piper_model: ../en_GB-alan-medium.onnx
+  fallback_model: ../en_US-lessac-medium.onnx
+  length_scale: 0.75
+agent:
+  max_steps: 6
+  ollama_num_ctx: 4096
+  memory_top_k: 5
+  default_weather_city: Coonoor
+  vision_model: gemma4:e2b
+workspace_dir: ..
+database_path: data/memory.db
+log_path: data/jarvis.log

@@ -1,0 +1,16 @@
+pyyaml
+pytest
+groq
+ollama
+faster-whisper
+piper-tts
+openwakeword
+sounddevice
+numpy
+mss
+pillow
+pyperclip
+requests
+ddgs
+psutil
+PyQt6
